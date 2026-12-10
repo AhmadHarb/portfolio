@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmad Harb | Senior Mobile Engineer</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ahmad Harb, senior Android and iOS engineer. 11+ years shipping native apps in Kotlin, Swift and Kotlin Multiplatform. Available for remote contract work.">
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --text: #1a2433;
+    --muted: #5a6678;
+    --line: #dde4ee;
+    --blue: #1d5fa8;
+    --blue-dark: #0f2a4a;
+    --sky: #7fb2e5;
+    --sky-soft: #e9f1fa;
+    --radius: 10px;
+    --grad: linear-gradient(135deg, #0f2a4a 0%, #1b3f6e 60%, #2a5a94 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-anchor: none; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.nav {
+    position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 800; font-size: 20px; color: var(--blue-dark); letter-spacing: -0.01em; }
+  .brand span { color: var(--blue); }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 15px; font-weight: 500; }
+  nav a:hover { color: var(--blue); text-decoration: none; }
+
+  .hero-band { background: var(--grad); color: #fff; position: relative; overflow: hidden; }
+  .hero-band::after {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
+    display: none;
+  }
+  .hero { padding: 72px 0 56px; position: relative; z-index: 1; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); color: #dbe6f3; font-size: 13px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+  }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5cc28a; }
+  h1 {
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-weight: 700;
+    font-size: clamp(52px, 9vw, 92px); line-height: 1.02; margin: 20px 0 14px; letter-spacing: -0.025em;
+  }
+  .role { font-size: clamp(19px, 2.8vw, 25px); color: #a9c8ec; margin: 0 0 20px; font-weight: 500; letter-spacing: .01em; }
+  .lead { font-size: 18px; max-width: 690px; margin: 0 0 30px; color: #dbe6f3; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--blue-dark); transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { text-decoration: none; opacity: .92; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .hero .btn { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; }
+  .hero .btn.primary { background: #fff; border-color: #fff; color: var(--blue-dark); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 44px; }
+  .stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: var(--radius); padding: 16px 18px; }
+  .stat b { display: block; font-size: 26px; line-height: 1.2; }
+  .stat span { color: #a9c8ec; font-size: 14px; }
+
+  section { padding: 60px 0 8px; }
+  h2 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; color: var(--blue-dark); }
+  h2::after { content: ""; display: block; width: 40px; height: 3px; border-radius: 2px; background: var(--blue); margin-top: 10px; }
+  .sub { color: var(--muted); margin: 0 0 26px; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(15,42,74,.06); transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { box-shadow: 0 8px 22px rgba(15,42,74,.10); }
+  .card.wide { grid-column: 1 / -1; }
+  .card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .logo { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .tile {
+    flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+    font-weight: 700; font-size: 19px; color: #fff; background: var(--grad);
+  }
+  .card h3 { margin: 0; font-size: 19px; color: var(--text); }
+  .meta { color: var(--muted); font-size: 14px; }
+  .card p { margin: 0 0 10px; }
+  .card ul { margin: 0 0 12px; padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+  .card li::marker { color: var(--sky); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .tag { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--sky-soft); color: #2b4a70; font-weight: 500; }
+  .links { margin-top: 14px; font-size: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 14px; }
+  .links a:hover { border-color: var(--blue); text-decoration: none; }
+  .highlight { font-weight: 700; color: var(--blue-dark); }
+
+  .case-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .case h4 { margin: 18px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); }
+  .impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 4px; }
+  .impact div { background: var(--sky-soft); border-radius: 8px; padding: 10px 12px; }
+  .impact b { display: block; font-size: 20px; color: var(--blue-dark); line-height: 1.2; }
+  .impact span { font-size: 13px; color: var(--muted); }
+  .case-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; position: sticky; top: 80px; }
+  .case-shots figure { margin: 0; }
+  .case-shots img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .case-shots figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; }
+  .case code { font-size: 14px; background: var(--sky-soft); padding: 1px 5px; border-radius: 4px; }
+  .credit { font-size: 12px; color: var(--muted); margin: 10px 0 0 !important; }
+
+  .timeline { border-left: 3px solid var(--sky-soft); margin-left: 6px; }
+  .job { position: relative; padding: 0 0 28px 26px; }
+  .job::before {
+    content: ""; position: absolute; left: -9px; top: 5px; width: 15px; height: 15px; border-radius: 50%;
+    background: var(--grad); box-shadow: 0 0 0 4px var(--bg);
+  }
+  .job h3 { margin: 0; font-size: 18px; }
+  .job p { margin: 6px 0 0; max-width: 760px; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .skills .card { border-top: 3px solid var(--blue); }
+  .skills .card h3 { font-size: 16px; margin-bottom: 8px; color: var(--blue-dark); }
+  .skills .card p { color: var(--muted); font-size: 15px; margin: 0; }
+
+  .contact { background: var(--grad); color: #fff; border-radius: 20px; padding: 36px; }
+  .contact h2 { color: #fff; }
+  .contact h2::after { background: #7fb2e5; }
+  .contact .sub { color: #c9d9ec; }
+  .contact .btn { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; }
+  .contact .btn.primary { background: #fff; border-color: #fff; color: var(--blue-dark); }
+  footer { color: var(--muted); font-size: 13px; padding: 40px 0 50px; }
+
+  @media (max-width: 800px) {
+    .cards, .skills, .case-grid { grid-template-columns: minmax(0, 1fr); }
+    .case-shots { position: static; }
+    .impact b { font-size: 17px; }
+    .stat b { font-size: 21px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    nav a { margin-left: 14px; font-size: 14px; }
+    nav a.hide-sm { display: none; }
+    .hero { padding-top: 48px; }
+    .contact { padding: 26px; }
+  }
+</style>
+<style id="theme">
+  :root { --bg:#ffffff; --surface:#fff; --text:#0b2540; --muted:#516a84; --line:#e1eef9;
+          --blue:#0284c7; --blue-dark:#0b2540; --sky:#7dd3fc; --sky-soft:#eaf6fd; --grad:#e0f2fe; }
+  .hero-band { background:linear-gradient(180deg,#e0f2fe 0%,#f4faff 70%,#ffffff 100%); color:#0b2540; }
+  .badge { background:#fff; border-color:#bae6fd; color:#0369a1; } .badge::before { background:#16a34a; }
+  .role { color:#0284c7; } .lead { color:#334e68; }
+  .stat { background:#fff; border-color:#d6ecfa; color:#0b2540; } .stat b { color:#0284c7; } .stat span { color:#5b7089; }
+  .hero .btn { background:#fff; border-color:#cde6f7; color:#0b2540; }
+  .hero .btn.primary { background:#0284c7; border-color:#0284c7; color:#fff; }
+  .tag { color:#075985; } .brand span { color:#0284c7; }
+  .contact { background:#e0f2fe; color:#0b2540; } .contact h2 { color:#0b2540; } .contact h2::after { background:#0284c7; }
+  .contact .sub { color:#334e68; } .contact .btn { background:#fff; border-color:#bae6fd; color:#0b2540; }
+  .contact .btn.primary { background:#0284c7; border-color:#0284c7; color:#fff; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">Ahmad <span>Harb</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-band"><div class="wrap">
+  <section class="hero">
+    <span class="badge">Available for remote contract work</span>
+    <h1>Ahmad Harb</h1>
+    <p class="role">Senior Mobile Engineer, Android and iOS</p>
+    <p class="lead">
+      I build and ship native mobile apps, mostly in Kotlin, with hands-on iOS in Swift and Objective-C and
+      Kotlin Multiplatform to share code between the two. For the past 11+ years I've worked on telecom,
+      media and messaging apps, including a chat and calling app with more than 5 million downloads.
+      I'm based in Lebanon and work remotely with teams in the US, Europe and the Gulf.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:harb_ahmad@hotmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmad-harb-0744777b" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="assets/Ahmad_Harb_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>11+ years</b><span>building native mobile apps</span></div>
+      <div class="stat"><b>5M+</b><span>downloads on GoChat Messenger</span></div>
+      <div class="stat"><b>8 developers</b><span>led as solution architect</span></div>
+      <div class="stat"><b>Android + iOS</b><span>Kotlin, Swift, KMP</span></div>
+    </div>
+  </section>
+</div></div>
+
+<main class="wrap">
+
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="sub">Apps I worked on at Vianeos for telecom clients, and earlier client projects. Store links go to the public listings.</p>
+
+    <div class="cards">
+
+      <article class="card wide case">
+        <div class="card-head">
+          <img class="logo" src="assets/gochat.jpg" alt="GoChat Messenger icon">
+          <div>
+            <h3>GoChat Messenger</h3>
+            <div class="meta">etisalat, UAE · Android lead, later architect · Kotlin, WebRTC, Socket.IO</div>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-text">
+            <p>GoChat is etisalat's free chat, voice and video calling app, with services built in: payments and
+              international money transfer, grocery shopping and Smiles rewards. The Android app started with me: I was
+              the main developer from day one, then led the 3 Android developers who joined, and later oversaw the app
+              as architect.</p>
+
+            <div class="impact">
+              <div><b>5M+</b><span>downloads</span></div>
+              <div><b>1:1 to group</b><span>calls moved to an SFU</span></div>
+              <div><b>Day one</b><span>main developer, then led 3 devs</span></div>
+            </div>
+
+            <h4>A reusable calling library</h4>
+            <p>I designed and wrote the app's calling engine myself as a standalone library module (WebRTC and
+              Socket.IO underneath). Any project can plug it in: the app calls simple functions like
+              <code>startMeeting()</code> and <code>endMeeting()</code> and listens to the events the library sends,
+              so the team could build the calling screens without touching the call logic.</p>
+
+            <h4>The hard part: calling</h4>
+            <p>The toughest work was moving calls from simple two-person (peer-to-peer) calls to group calls on an
+              SFU media server. With more people in a call, every edge case multiplied. The problems I worked through:</p>
+            <ul>
+              <li><b>Keeping everyone in sync:</b> making sure all participants saw the same state when a call ended,
+                was missed, or when someone left a group call</li>
+              <li><b>Server vs app timeouts:</b> the server's call timeout and the app's own ringing timeout didn't
+                match, so I built workarounds to stop calls ending too early or hanging open</li>
+              <li><b>Two calls back to back:</b> handling a second incoming call that arrives while the first one is
+                still ringing or connecting</li>
+              <li><b>Slow foreground service start:</b> Android takes time to start the service that keeps a call alive,
+                so incoming calls had to ring and connect reliably while it was still starting</li>
+            </ul>
+
+            <h4>Built end to end: the services</h4>
+            <p>The in-app services went smoothly for me. I built and integrated grocery shopping, Smiles rewards
+              (including its Node.js backend) and etisalat money transfer end to end.</p>
+
+            <h4>Also</h4>
+            <ul>
+              <li>In-app purchases with Google Play Billing, with fraud checks through Play Integrity</li>
+              <li>Moved the codebase from Java to Kotlin and from callbacks to Coroutines and Flow</li>
+              <li>Oversaw the UI revamp</li>
+            </ul>
+          </div>
+
+          <div class="case-shots">
+            <figure><img src="assets/gochat-calls.jpg" alt="GoChat group video call screen"><figcaption>Group video calls</figcaption></figure>
+            <figure><img src="assets/gochat-chat.jpg" alt="GoChat chat screen"><figcaption>Messaging</figcaption></figure>
+            <figure><img src="assets/gochat-payments.jpg" alt="GoChat payments and money transfer screen"><figcaption>Payments and transfers</figcaption></figure>
+            <figure><img src="assets/gochat-rewards.jpg" alt="GoChat rewards screen"><figcaption>Rewards</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">WebRTC</span><span class="tag">SFU group calls</span><span class="tag">Socket.IO</span><span class="tag">Foreground services</span><span class="tag">Play Billing</span><span class="tag">Play Integrity</span><span class="tag">Node.js</span></div>
+        <div class="links">
+          <a href="https://play.google.com/store/apps/details?id=net.gochat.app&amp;hl=en" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://apps.apple.com/app/id1536700017" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <p class="credit">Screenshots: official Google Play listing.</p>
+      </article>
+
+      <article class="card wide case">
+        <div class="card-head">
+          <img class="logo" src="assets/etisalat-tv.jpg" alt="etisalat TV icon">
+          <div>
+            <h3>etisalat TV (eLifeON)</h3>
+            <div class="meta">etisalat, UAE · Android lead from scratch, then Kotlin Multiplatform lead · Android, iOS, Apple TV</div>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-text">
+            <p>etisalat TV is the UAE operator's TV app for its home customers: 500+ live channels, a TV guide,
+              recordings and reminders, catch-up on shows from the past 7 days, and a large movies and series library.
+              I built the Android app from scratch, launched it in 2018, and kept both the Android and iOS apps
+              running after launch.</p>
+
+            <div class="impact">
+              <div><b>From scratch</b><span>Android app, launched 2018</span></div>
+              <div><b>50K+</b><span>downloads</span></div>
+              <div><b>1 shared core</b><span>Android, iOS and Apple TV</span></div>
+            </div>
+
+            <h4>Goal</h4>
+            <p>Give etisalat's TV customers one app to watch live TV and on-demand content on their phones, then cut the
+              cost of building every feature separately for Android, iOS and Apple TV.</p>
+
+            <h4>What I did</h4>
+            <ul>
+              <li><b>Built the Android app from scratch</b> and shipped it in 2018: live channels, the TV guide,
+                catch-up and on-demand playback</li>
+              <li><b>Maintained both platforms</b> after launch, shipping features and fixes on Android and iOS</li>
+              <li><b>Led the Kotlin Multiplatform revamp:</b> moved the business logic into one shared Kotlin module
+                that all the apps use</li>
+              <li><b>Published the shared code as an iOS framework,</b> so the iOS and Apple TV apps run the same
+                logic as Android instead of rewriting it</li>
+            </ul>
+
+            <h4>Impact</h4>
+            <p>New features are now written once and reach Android, iOS and Apple TV together, with the same behaviour
+              on every platform and less code to maintain.</p>
+          </div>
+
+          <div class="case-shots">
+            <figure><img src="assets/etv-home.jpg" alt="etisalat TV home screen"><figcaption>Home</figcaption></figure>
+            <figure><img src="assets/etv-channels.jpg" alt="etisalat TV live channels screen"><figcaption>Live channels</figcaption></figure>
+            <figure><img src="assets/etv-guide.jpg" alt="etisalat TV programme guide screen"><figcaption>TV guide</figcaption></figure>
+            <figure><img src="assets/etv-vod.jpg" alt="etisalat TV movies and series screen"><figcaption>Movies and series</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Kotlin Multiplatform</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Apple TV</span><span class="tag">Video streaming</span></div>
+        <div class="links">
+          <a href="https://play.google.com/store/apps/details?id=com.huawei.phone.elife&amp;hl=en" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://apps.apple.com/us/app/etisalat-tv-uae/id737458896" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <p class="credit">Screenshots: official Google Play listing.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img class="logo" src="assets/ooredoo-tv.jpg" alt="Ooredoo TV icon">
+          <div>
+            <h3>Ooredoo TV</h3>
+            <div class="meta">Ooredoo, Qatar · iOS</div>
+          </div>
+        </div>
+        <p>TV streaming app with live channels and on-demand content. I joined the iOS team and shipped features in Objective-C.</p>
+        <ul>
+          <li>Built UIKit features in Objective-C</li>
+          <li>Handled the app lifecycle, App Transport Security, provisioning and App Store releases</li>
+        </ul>
+        <div class="tags"><span class="tag">iOS</span><span class="tag">Objective-C</span><span class="tag">UIKit</span></div>
+        <div class="links">
+          <a href="https://apps.apple.com/app/id1080904063" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="tile">AR</div>
+          <div>
+            <h3>Architecture and team lead</h3>
+            <div class="meta">Vianeos · 2022 to present</div>
+          </div>
+        </div>
+        <p>As solution architect I lead 8 Android developers across several client apps, including Orbit Now+ for a client in Saudi Arabia.</p>
+        <ul>
+          <li>Feature designs, sprint estimates, architecture and code reviews</li>
+          <li>Brought Jetpack Compose into all new projects</li>
+          <li>Own releases end to end: Play Console staged rollouts, app signing, TestFlight</li>
+          <li>Daily work with AI coding tools (Claude Code, ChatGPT), with guardrails and normal code review</li>
+        </ul>
+        <div class="tags"><span class="tag">Jetpack Compose</span><span class="tag">Clean Architecture</span><span class="tag">CI/CD</span><span class="tag">Mentoring</span></div>
+      </article>
+
+      <article class="card wide">
+        <div class="card-head">
+          <div class="tile">US</div>
+          <div>
+            <h3>Earlier client apps</h3>
+            <div class="meta">White Label Mobile · 2015 to 2017</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>C&amp;O Canal Explorer (US client):</b> location-based React Native app guiding visitors to historic landmarks along the C&amp;O Canal</li>
+          <li><b>Gnome on the Roam (US client):</b> cross-platform app for family storytelling and activity tracking</li>
+          <li><b>Fitssi (UK client):</b> native Swift and UIKit fitness app for an early-stage startup</li>
+        </ul>
+        <div class="tags"><span class="tag">React Native</span><span class="tag">Swift</span><span class="tag">Appcelerator</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p class="sub">The short version. The full details are in my <a href="assets/Ahmad_Harb_CV.pdf" target="_blank" rel="noopener">CV</a>.</p>
+    <div class="timeline">
+      <div class="job">
+        <h3>Frontend Solution Architect (Mobile), Vianeos</h3>
+        <div class="meta">2022 to present · Tripoli, Lebanon (clients in the UAE, Qatar, Saudi Arabia)</div>
+        <p>Lead 8 Android developers. Feature design, estimates, architecture reviews, Kotlin Multiplatform, release ownership.</p>
+      </div>
+      <div class="job">
+        <h3>Senior Android and iOS Developer, Vianeos</h3>
+        <div class="meta">2017 to 2022</div>
+        <p>GoChat (chat and VoIP, 5M+ downloads), etisalat TV built from scratch, Ooredoo TV on iOS.</p>
+      </div>
+      <div class="job">
+        <h3>Mobile Development Engineer, White Label Mobile</h3>
+        <div class="meta">2015 to 2017</div>
+        <p>Cross-platform and native apps for clients in the US and UK.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">What I use day to day.</p>
+    <div class="skills">
+      <div class="card"><h3>Android</h3><p>Kotlin, Java, Jetpack Compose, Coroutines and Flow, ViewModel, Room, Retrofit, Hilt, Dagger, modularization</p></div>
+      <div class="card"><h3>iOS</h3><p>Swift, SwiftUI, Objective-C, UIKit, Xcode, TestFlight, App Store Connect</p></div>
+      <div class="card"><h3>Cross-platform</h3><p>Kotlin Multiplatform, React Native</p></div>
+      <div class="card"><h3>Real-time and backend</h3><p>WebRTC, Socket.IO, Node.js, REST APIs, Google Cloud Pub/Sub</p></div>
+      <div class="card"><h3>Release and quality</h3><p>CI/CD, Git, GitHub, GitLab, Play Console staged rollouts, app signing, Firebase Crashlytics</p></div>
+      <div class="card"><h3>Ways of working</h3><p>Remote and async, US Eastern hours, Agile/Scrum, mentoring, AI-assisted development</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Let's work together</h2>
+      <p class="sub" style="margin-bottom:18px">I'm available for remote contract work, full time, and I can start right away. The quickest way to reach me is email.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:harb_ahmad@hotmail.com">harb_ahmad@hotmail.com</a>
+        <a class="btn" href="tel:+9613542149">+961 3 542 149</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmad-harb-0744777b" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="assets/Ahmad_Harb_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  © 2026 Ahmad Harb. App names and trademarks belong to their owners. They're shown only to describe my role as a
+  developer on these projects, using public store information. No confidential material is included.
+</footer>
+
+<script>
+  // Open at the top every time; menu links still scroll to their section without changing the address.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("load", function () { if (!location.hash) window.scrollTo(0, 0); });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href").slice(1), el = id ? document.getElementById(id) : null;
+      e.preventDefault();
+      if (el) el.scrollIntoView({ behavior: "smooth" }); else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+</script>
+</body>
+</html>
